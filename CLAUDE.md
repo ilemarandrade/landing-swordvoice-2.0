@@ -31,3 +31,9 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+## Trabajo nocturno (Claude en la nube)
+
+Un agente programado (repo `ilemarandrade/claude-ops`) implementa de noche los issues con `claude:ready`, cada uno en su rama `<type>/<issue>-<slug>` y con un PR que lo cierra. Nunca hace merge ni push a `main`.
+
+- Verificación antes de abrir el PR: `pnpm lint`, `pnpm typecheck`, `pnpm test` y `pnpm build`.
+- Commits: Conventional Commits + gitmoji, `tipo: :emoji: descripción corta` (p. ej. `feat: :sparkles: ...`, `fix: :bug: ...`).
